@@ -5,6 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vượt Chướng Ngại Vật</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -63,7 +66,6 @@
             position: relative;
             width: 400px;
             height: 350px;
-            /* Tăng chút chiều cao để hiển thị đẹp hơn */
             background-color: #000;
             border: 2px solid #5bc0be;
             overflow: hidden;
@@ -87,19 +89,15 @@
             height: 100%;
             display: grid;
             grid-template-columns: repeat(6, 1fr);
-            /* Chia 6 cột đều nhau */
             grid-template-rows: 1fr 1fr;
-            /* 2 hàng đều nhau */
         }
 
-        /* Dòng trên 3 mảnh: mỗi mảnh chiếm 2/6 cột */
         #tile-1,
         #tile-2,
         #tile-3 {
             grid-column: span 2;
         }
 
-        /* Dòng dưới 2 mảnh: mỗi mảnh chiếm 3/6 cột */
         #tile-4,
         #tile-5 {
             grid-column: span 3;
@@ -289,16 +287,10 @@
     </div>
 
     <script>
-        // ==============================================================================
-        // DỮ LIỆU ĐÃ ĐƯỢC CẬP NHẬT LÊN 5 CÂU HỎI
-        // ==============================================================================
-        // ==============================================================================
-        // DỮ LIỆU ĐÃ ĐƯỢC CẬP NHẬT LÊN 5 CÂU HỎI - TƯ TƯỞNG HỒ CHÍ MINH
-        // ==============================================================================
         const allTabsData = {
             1: {
                 title: "",
-                image: "https://upload.wikimedia.org/wikipedia/commons/a/a2/Bi%E1%BB%83u_tr%C6%B0ng_M%E1%BA%B7t_tr%E1%BA%ADn_T%E1%BB%95_qu%E1%BB%91c_Vi%E1%BB%87t_Nam.svg", // Hình ảnh gợi ý: Logo Mặt trận Tổ quốc / Biểu tượng đoàn kết
+                image: "https://upload.wikimedia.org/wikipedia/commons/a/a2/Bi%E1%BB%83u_tr%C6%B0ng_M%E1%BA%B7t_tr%E1%BA%ADn_T%E1%BB%95_qu%E1%BB%91c_Vi%E1%BB%87t_Nam.svg",
                 cnv: "MATTRAN",
                 rows: {
                     1: { question: "Lực lượng của khối đại đoàn kết bao gồm tất cả người Việt Nam yêu nước. Lực lượng này được gọi chung là gì?", answer: "TOANDAN" },
@@ -310,7 +302,7 @@
             },
             2: {
                 title: "",
-                image: "https://bcp.cdnchinhphu.vn/334894974524682240/2025/5/26/img4113-1748242301446937049837.jpg", // Hình ảnh nắm tay đoàn kết
+                image: "https://bcp.cdnchinhphu.vn/334894974524682240/2025/5/26/img4113-1748242301446937049837.jpg",
                 cnv: "LIENMINH",
                 rows: {
                     1: { question: "Giai cấp nào mang sứ mệnh lãnh đạo khối đại đoàn kết toàn dân tộc?", answer: "CONGNHAN" },
@@ -322,7 +314,7 @@
             },
             3: {
                 title: "",
-                image: "https://res.cloudinary.com/dff989w82/image/upload/v1776263237/Gemini_Generated_Image_ti4ze4ti4ze4ti4z_kr4yi3.png", // Hình ảnh quả địa cầu/thời đại
+                image: "https://res.cloudinary.com/dff989w82/image/upload/v1776263237/Gemini_Generated_Image_ti4ze4ti4ze4ti4z_kr4yi3.png",
                 cnv: "THOIDAI",
                 rows: {
                     1: { question: "Phạm vi đoàn kết bên ngoài biên giới quốc gia được gọi là đoàn kết ........ ?", answer: "QUOCTE" },
@@ -333,7 +325,6 @@
                 }
             }
         };
-        // ==============================================================================
 
         let currentTab = 1;
         let activeRow = null;
@@ -342,32 +333,26 @@
             return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').replace(/\s/g, '').toUpperCase();
         }
 
-        // Hàm tải dữ liệu của một Tab
         function loadTab(tabId) {
             currentTab = tabId;
             activeRow = null;
             const data = allTabsData[tabId];
 
-            // Cập nhật giao diện thanh Tab
             for (let i = 1; i <= 3; i++) {
                 document.getElementById('btn-tab-' + i).classList.remove('active');
                 document.getElementById('btn-tab-' + i).innerText = "Chủ đề " + i + ": " + allTabsData[i].title;
             }
             document.getElementById('btn-tab-' + tabId).classList.add('active');
 
-            // Cập nhật Hình ảnh và Tiêu đề CNV
             document.getElementById('secret-image').src = data.image;
             document.getElementById('header-cnv').innerText = `CHƯỚNG NGẠI VẬT CÓ ${data.cnv.length} CHỮ CÁI`;
 
-            // Tự động tạo mã HTML cho các ô chữ dựa vào độ dài answer
             const rowsContainer = document.getElementById('rows-container');
-            rowsContainer.innerHTML = ''; // Xóa cũ
+            rowsContainer.innerHTML = '';
 
-            // Vòng lặp tăng lên 5
             for (let i = 1; i <= 5; i++) {
                 let answerText = data.rows[i].answer;
                 let circlesHTML = '';
-                // Tự động vẽ từng vòng tròn
                 for (let char of answerText) {
                     circlesHTML += `<div class="circle">${char}</div>`;
                 }
@@ -382,12 +367,10 @@
                 `;
             }
 
-            // Đặt lại trạng thái ban đầu cho hình ảnh (Che lại 5 mảnh ghép)
             for (let i = 1; i <= 5; i++) {
                 document.getElementById('tile-' + i).classList.remove('hidden');
             }
 
-            // Đặt lại thông báo
             document.getElementById('question-text').innerText = "Vui lòng bấm vào một mảnh ghép (1-5) trên hình để xem câu hỏi.";
             document.getElementById('question-text').style.color = "#5bc0be";
             document.getElementById('question-text').style.fontSize = "18px";
@@ -395,30 +378,33 @@
             document.getElementById('cnv-input').value = "";
         }
 
-        // Hàm khi người chơi click vào mảnh ghép
         function selectRow(id) {
             activeRow = id;
 
-            // Xóa highlight cũ (Vòng lặp tăng lên 5)
             for (let i = 1; i <= 5; i++) {
                 let rowEl = document.getElementById('row-' + i);
                 if (rowEl) rowEl.classList.remove('active');
             }
 
-            // Highlight hàng mới
             document.getElementById('row-' + id).classList.add('active');
 
-            // Lấy câu hỏi từ data của Tab hiện tại
             let questionStr = allTabsData[currentTab].rows[id].question;
             document.getElementById('question-text').innerText = "Hàng " + id + ": " + questionStr;
             document.getElementById('answer-input').value = "";
             document.getElementById('answer-input').focus();
         }
 
-        // Kiểm tra đáp án hàng ngang
         function checkRowAnswer() {
             if (!activeRow) {
-                alert("Vui lòng bấm vào một mảnh ghép trước!");
+                // Thay thế cảnh báo mặc định bằng SweetAlert
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Khoan đã...',
+                    text: 'Vui lòng bấm vào một mảnh ghép để chọn hàng ngang trước!',
+                    confirmButtonColor: '#5bc0be',
+                    background: '#1c2541',
+                    color: '#fff'
+                });
                 return;
             }
 
@@ -431,35 +417,57 @@
                 document.getElementById('answer-input').value = "";
                 document.getElementById('question-text').innerText = "Chính xác! Mời bấm vào mảnh ghép tiếp theo hoặc đoán chướng ngại vật.";
             } else {
-                alert("Chưa chính xác! Vui lòng thử lại.");
+                // Báo sai bằng SweetAlert
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Ôi không!',
+                    text: 'Câu trả lời chưa chính xác. Vui lòng thử lại!',
+                    confirmButtonColor: '#5bc0be',
+                    background: '#1c2541',
+                    color: '#fff'
+                });
             }
         }
 
-        // Kiểm tra đáp án Chướng ngại vật
         function checkCNV() {
             let userAnswer = removeAccents(document.getElementById('cnv-input').value);
             let correctCNV = removeAccents(allTabsData[currentTab].cnv);
 
             if (userAnswer === correctCNV) {
-                // Mở toàn bộ bảng (Vòng lặp tăng lên 5)
                 for (let i = 1; i <= 5; i++) {
                     document.getElementById('row-' + i).classList.add('solved');
                     document.getElementById('tile-' + i).classList.add('hidden');
                 }
 
-                // Lấy từ khóa nguyên gốc để hiển thị cho đẹp
                 let finalWord = allTabsData[currentTab].cnv;
 
                 document.getElementById('question-text').innerText = "🎉 XUẤT SẮC! BẠN ĐÃ TÌM RA CHƯỚNG NGẠI VẬT LÀ '" + finalWord + "' 🎉";
                 document.getElementById('question-text').style.color = "#ff9f1c";
                 document.getElementById('question-text').style.fontSize = "22px";
                 document.getElementById('question-text').style.fontWeight = "bold";
+
+                // Thêm một hiệu ứng SweetAlert nhỏ chúc mừng
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Tuyệt vời!',
+                    text: 'Bạn đã giải mã thành công Chướng Ngại Vật!',
+                    confirmButtonColor: '#ff9f1c',
+                    background: '#1c2541',
+                    color: '#fff'
+                });
             } else {
-                alert("Rất tiếc, đây chưa phải là Chướng ngại vật!");
+                // Báo sai chướng ngại vật bằng SweetAlert
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Chưa đúng rồi!',
+                    text: 'Rất tiếc, đây chưa phải là Chướng ngại vật!',
+                    confirmButtonColor: '#ff9f1c',
+                    background: '#1c2541',
+                    color: '#fff'
+                });
             }
         }
 
-        // Khởi chạy Tab 1 ngay khi load trang
         window.onload = function () {
             loadTab(1);
         };
